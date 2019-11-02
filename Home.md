@@ -1,1 +1,1 @@
-Welcome to the ansible-wp wiki!
+Some useful information for beginners
