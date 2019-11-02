@@ -2,16 +2,16 @@ Playbooks are one of Ansible's main parts. It's practically set of instructions 
 
 Example of playbook:
 
-```--```
+ ---
 
-```- name: Manage plugins```
-
-  ```hosts: all```
-
-  ```serial: "100%"```
-
-  ```remote_user: root```
-
-  ```roles:```
-
-    ```- manage_plugins```
+ - name: Manage plugins
+ 
+   hosts: all
+ 
+  serial: "100%"
+ 
+  remote_user: root
+ 
+  roles:
+ 
+    - manage_plugins
