@@ -1,0 +1,26 @@
+Handlers are practically tasks, which are triggered by "notify" command after are executed after the completeion of other task. Example:
+
+ handlers:
+     - name: restart apache
+       service:
+         name: apache
+         state: restarted
+
+The code above defines "restart apache" handler. Now let's use it in a task:
+
+ - name: template configuration file
+   template:
+     src: template.j2
+     dest: /etc/httpd/httpd.conf
+   notify:
+      - restart apache
+
+The result is:
+
+1. "template configuration file" task is executed, which is changing the httpd.conf with a template we have
+
+2. The "notify" like invokes "restart apache" handler
+
+3. The code defined in restart apache handler is executed -> Service Apache is restarted
+
+
