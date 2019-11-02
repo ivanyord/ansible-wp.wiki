@@ -1,0 +1,14 @@
+The Variables helps us to keep our system unique and different between each other. Templates are files that has content which can later be importer in files on the remote systems. They're Jinja based and can have variables, condition, loops, etc.
+
+Example of template containing variables:
+
+
+ server {
+        listen {{ nginx_port }};
+   	server_name {{ domain }};
+  	root {{ homedir }};
+  	access_log  {{ nginx_access_log }}  main;
+  	error_log {{ nginx_error_log }} debug;
+  	index {{ index_file }};
+        include {{ additional_config }};
+ }
