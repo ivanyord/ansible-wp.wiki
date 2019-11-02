@@ -1,0 +1,12 @@
+Modules are small units of code that are performing specific action on the remote machines. It accepts parameters and is returning values.
+
+For example, in the following task:
+
+ - name: Create file
+   file:
+     path: "/some/path/file.txt"
+     owner: root
+     group: root
+     mode: 0644
+
+We're using the "file" module to create a file. This module accepts path, owner, group and mode parameters in order to be aware what exactly needs to be created, where and how. 
