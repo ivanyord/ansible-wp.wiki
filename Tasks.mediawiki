@@ -1,0 +1,10 @@
+The Tasks are practically a definition what actions needs to be completed on a remote system. Basically, a call to a module with definition and conditions what and how should be done. Example of task:
+
+ - name: Fix object-cache.php permissions and ownership
+   file:
+     path: "{{ wpdir }}/wp-content/object-cache.php"
+     owner: root
+     group: root
+     mode: 0644
+
+The task above will create (if its not existing) the file mentioned and will set the owner and permissions to what is defined in "mode" parameter. This task is using Ansible "file" module to achieve that on the remote systems.
